@@ -38,7 +38,7 @@ const staticDomains = [
   "replicate.com", "stability.ai", "midjourney.com", "poe.com",
   "character.ai", "inflection.ai", "pi.ai", "huggingface.co",
   "hf.co", "hf.space", "scite.ai", "muse.ai",
-  "ai.meta.com",
+  "ai.meta.com", "stripe.com", "stripe.network", "stripecdn.com",
 ];
 
 const staticExact = [
