@@ -38,7 +38,8 @@ const staticDomains = [
   "replicate.com", "stability.ai", "midjourney.com", "poe.com",
   "character.ai", "inflection.ai", "pi.ai", "huggingface.co",
   "hf.co", "hf.space", "scite.ai", "muse.ai",
-  "ai.meta.com", "stripe.com", "stripe.network", "stripecdn.com", "apple.com", "cdn-apple.com",
+  "ai.meta.com","stripe.com", "stripe.network", "stripecdn.com", "apple.com", "cdn-apple.com",
+  "google.com", "googleapis.com"
 ];
 
 const staticExact = [
@@ -113,7 +114,10 @@ function main(config) {
     ? ["https://1.1.1.1/dns-query#" + dnsGroup, "https://8.8.8.8/dns-query#" + dnsGroup]
     : config.dns?.nameserver;
   const policy = { ...config.dns?.["nameserver-policy"] };
-  staticDomains.forEach(domain => { policy["+." + domain] = viaStatic; });
+  staticDomains.forEach(domain => {
+    policy[domain] = viaStatic;
+    policy["+." + domain] = viaStatic;
+  });
   staticExact.forEach(domain => { policy[domain] = viaStatic; });
   policy["geosite:cn"] = ["https://223.5.5.5/dns-query"];
   config.dns = {
